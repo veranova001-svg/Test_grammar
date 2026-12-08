@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6c5ce7">
+<title>Grammar Quest — 50 Tenses Challenge</title>
+<style>
+:root{--ink:#24213b;--muted:#77748d;--bg:#f7f5ff;--paper:#fff;--purple:#6c5ce7;--pink:#ff78a8;--yellow:#ffd166;--mint:#71d6b3;--line:#e9e5f5;--good:#16865d;--goodbg:#e6f8ef;--bad:#c83e5a;--badbg:#fff0f2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#eee9ff 0,transparent 30%),var(--bg);color:var(--ink);font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;line-height:1.55}
+.hero{padding:30px 18px 26px;text-align:center;color:white;background:linear-gradient(125deg,#6355d9,#927df5 60%,#ff8db4);position:relative;overflow:hidden}.hero:after{content:"✦  ✧  ✦";position:absolute;right:7%;top:15px;font-size:30px;opacity:.25}.hero .eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.9}.hero h1{font-size:clamp(1.7rem,5vw,2.55rem);line-height:1.15;margin:8px 0}.hero p{margin:0 auto;max-width:580px;opacity:.95}
+.wrap{max-width:920px;margin:auto;padding:0 16px}.dashboard{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0;box-shadow:0 5px 18px #352c6810}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f2efff;border:1px solid #e8e2ff;border-radius:13px;padding:8px 10px;text-align:center}.stat strong{display:block;font-size:1.1rem;color:var(--purple)}.stat span{font-size:.72rem;color:var(--muted);font-weight:700}.bar{height:9px;border-radius:20px;background:#ece9f5;margin:10px 0;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .25s}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}.filters{display:flex;gap:8px;flex-wrap:wrap}select,button{font:inherit;border-radius:11px;border:1px solid var(--line);padding:9px 12px}select{background:white;color:var(--ink);max-width:100%}button{cursor:pointer;font-weight:750;transition:transform .12s,filter .12s}button:active{transform:scale(.98)}button:disabled{cursor:default}
+.btn-reset{background:#fff0f3;color:#b83355;border-color:#ffd5df}.btn-main{background:var(--purple);color:white;border-color:var(--purple)}.btn-soft{background:#f1efff;color:#5143c7;border-color:#ddd7ff}
+main{padding:20px 0 50px}.intro{background:white;border:1px solid var(--line);border-radius:17px;padding:15px 17px;margin-bottom:15px;box-shadow:0 5px 18px #352c6808}.intro b{color:var(--purple)}.question{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 14px;box-shadow:0 7px 20px #352c6809}.qmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.qnumber{font-weight:900;color:var(--purple)}.pill{font-size:.72rem;font-weight:800;border-radius:30px;padding:4px 9px;background:#f1efff;color:#6556ce}.pill.pink{background:#fff0f5;color:#bd4c78}.qtext{font-size:1.04rem;font-weight:700;margin:0 0 13px}.choices{display:grid;grid-template-columns:1fr;gap:8px}.choice{display:flex;align-items:center;gap:10px;text-align:left;background:#fbfaff;color:var(--ink);border:1.5px solid #e9e5f5;padding:10px 12px;border-radius:12px;font-weight:600}.choice:hover:not(:disabled){border-color:#9c90f1;background:#f5f2ff}.letter{width:27px;height:27px;display:grid;place-items:center;flex:none;border-radius:8px;background:#eeebf8;color:#6556ce;font-size:.8rem;font-weight:900}.choice.correct{background:var(--goodbg);border-color:#71cda5;color:#116445}.choice.correct .letter{background:var(--good);color:white}.choice.wrong{background:var(--badbg);border-color:#f0a2b0;color:#a42e48}.choice.wrong .letter{background:var(--bad);color:white}.choice:disabled{opacity:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hint{display:none;margin-top:10px;padding:11px 13px;border-radius:11px;background:#fff7dc;border:1px solid #ffe6a1;color:#805b00;font-size:.9rem}.hint.show{display:block}.explain{display:none;margin-top:11px;padding:12px 14px;border-radius:12px;background:#f5f3ff;border-left:4px solid var(--purple);font-size:.9rem}.explain.show{display:block}.explain.good{background:var(--goodbg);border-left-color:var(--good)}.explain.bad{background:var(--badbg);border-left-color:var(--bad)}
+.results{display:none;background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;text-align:center;box-shadow:0 8px 24px #352c6810}.results.show{display:block}.results .emoji{font-size:2.2rem}.results h2{margin:4px 0}.final-score{font-size:2.4rem;font-weight:950;color:var(--purple)}.result-detail{color:var(--muted);margin:0 0 12px}.empty{text-align:center;background:white;padding:30px;border-radius:16px;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:.78rem;padding:8px 0 25px}
+@media(min-width:640px){.choices.two{grid-template-columns:1fr 1fr}.question{padding:20px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="eyebrow">English practice • Level up your grammar</div><h1>🌈 Grammar Quest</h1><p>50 tantangan untuk menguasai Simple Present, Present Continuous, dan Simple Past.</p></header>
+<section class="dashboard"><div class="wrap">
+ <div class="stats">
+  <div class="stat"><strong id="answered">0/50</strong><span>TERJAWAB</span></div>
+  <div class="stat"><strong id="correctCount">0</strong><span>JAWABAN BENAR</span></div>
+  <div class="stat"><strong id="score">0</strong><span>NILAI</span></div>
+ </div>
+ <div class="bar"><div id="progress"></div></div>
+ <div class="toolbar">
+  <div class="filters">
+   <select id="sectionFilter" aria-label="Filter bagian"><option value="all">Semua bagian</option><option value="1">Bagian 1 · Pilihan ganda</option><option value="2">Bagian 2 · Melengkapi</option><option value="3">Bagian 3 · Koreksi & transformasi</option></select>
+   <select id="tenseFilter" aria-label="Filter tenses"><option value="all">Semua tenses</option><option value="Simple Present">Simple Present</option><option value="Present Continuous">Present Continuous</option><option value="Simple Past">Simple Past</option></select>
+  </div>
+  <button class="btn-reset" id="resetBtn">↻ Ulangi & acak</button>
+ </div>
+</div></section>
+<main class="wrap">
+ <section class="intro"><b>🎯 Cara bermain:</b> Pilih satu jawaban untuk setiap soal. Pilihan A–D dan urutan soal diacak setiap kali kamu memulai ulang. Setelah menjawab, jawaban benar dan pembahasannya akan muncul.</section>
+ <section class="results" id="results" aria-live="polite"></section>
+ <div id="quiz"></div>
+ <div class="footer">Dibuat untuk latihan mandiri · Keep learning, one tense at a time! ✨</div>
+</main>
+<script>
+const original = [
+[1,1,"Simple Present","My brother usually ______ coffee in the morning before going to work.",["drink","drinks","is drinking","drank"],1,"Usually menunjukkan kebiasaan. My brother adalah subjek tunggal.","Jawaban: drinks. Simple Present digunakan untuk kebiasaan. Subjek orang ketiga tunggal memakai kata kerja + s."],
+[2,1,"Present Continuous","Look! The children ______ kites in the field right now.",["fly","flies","are flying","flew"],2,"Look! dan right now menunjukkan kejadian yang sedang berlangsung.","Jawaban: are flying. Present Continuous memakai am/is/are + verb-ing."],
+[3,1,"Simple Past","We ______ to Bali for our holiday last December.",["go","goes","are going","went"],3,"Last December menunjukkan waktu lampau.","Jawaban: went. Bentuk kedua (V2) dari go adalah went."],
+[4,1,"Simple Present","The sun ______ in the east and sets in the west.",["rise","rises","is rising","rose"],1,"Ini merupakan fakta alam yang selalu berlaku.","Jawaban: rises. Fakta umum memakai Simple Present; subjek tunggal memakai -s."],
+[5,1,"Present Continuous","Please be quiet! The baby ______ in the bedroom.",["sleeps","sleep","is sleeping","slept"],2,"Bayi sedang tidur saat ini.","Jawaban: is sleeping. Gunakan is + verb-ing untuk subjek tunggal."],
+[6,1,"Simple Past","______ you ______ the football match on TV last night?",["Do / watch","Are / watching","Did / watch","Did / watched"],2,"Pertanyaan Simple Past memakai Did + Verb 1.","Jawaban: Did / watch. Setelah did, kata kerja kembali ke bentuk dasar."],
+[7,1,"Simple Present","She ______ like spicy food, so she ordered mild soup.",["don't","doesn't","isn't","didn't"],1,"Subjek she dalam kalimat negatif Simple Present.","Jawaban: doesn't. Polanya does not + Verb 1."],
+[8,1,"Present Continuous","At this moment, I ______ an email to my English teacher.",["write","writes","am writing","wrote"],2,"At this moment berarti saat ini.","Jawaban: am writing. I memakai am + verb-ing."],
+[9,1,"Simple Past","He ______ his keys yesterday morning, so he was late for school.",["lose","loses","is losing","lost"],3,"Yesterday morning adalah waktu lampau.","Jawaban: lost. V2 dari lose adalah lost."],
+[10,1,"Simple Present","Trains in Japan ______ very punctually.",["arrive","arrives","are arriving","arrived"],0,"Trains adalah subjek jamak.","Jawaban: arrive. Subjek jamak memakai Verb 1 tanpa -s."],
+[11,1,"Present Continuous","Why ______ they ______ so loudly outside?",["do / shout","are / shouting","did / shout","were / shouting"],1,"Menanyakan aktivitas yang sedang berlangsung sekarang.","Jawaban: are / shouting. Present Continuous untuk kejadian yang sedang berlangsung."],
+[12,1,"Simple Past","My parents ______ a new house two years ago.",["buy","buys","are buying","bought"],3,"Two years ago menunjukkan masa lampau.","Jawaban: bought. V2 dari buy adalah bought."],
+[13,1,"Simple Present","A mechanic ______ cars and motorcycles.",["repair","repairs","is repairing","repaired"],1,"Menjelaskan pekerjaan secara umum; subjek tunggal.","Jawaban: repairs. Subjek tunggal orang ketiga memakai verb + s."],
+[14,1,"Present Continuous","It ______ raining anymore, so we can go outside.",["isn't","doesn't","didn't","wasn't"],0,"Perhatikan bentuk raining. Kalimat menyatakan keadaan sekarang.","Jawaban: isn't. Bentuk negatif Present Continuous adalah is not + verb-ing."],
+[15,1,"Simple Past","When I was a child, I ______ afraid of the dark.",["am","is","was","were"],2,"Subjek I memakai was dalam bentuk lampau.","Jawaban: was. To be lampau untuk I adalah was."],
+[16,1,"Simple Present","______ your father work at the hospital?",["Do","Does","Is","Did"],1,"Your father adalah subjek tunggal.","Jawaban: Does. Pertanyaan Simple Present memakai does + Verb 1."],
+[17,1,"Present Continuous","They ______ dinner together at a restaurant right now.",["have","has","are having","had"],2,"Right now menunjukkan aktivitas saat ini.","Jawaban: are having. They memakai are + verb-ing."],
+[18,1,"Simple Past","Rina ______ her homework two hours ago, so she can play now.",["finish","finishes","is finishing","finished"],3,"Two hours ago menunjukkan kejadian lampau.","Jawaban: finished. Kata kerja beraturan ditambah -ed."],
+[19,1,"Simple Present","Water ______ at 100 degrees Celsius at sea level.",["boil","boils","is boiling","boiled"],1,"Ini fakta ilmiah; water dianggap tunggal.","Jawaban: boils. Fakta ilmiah memakai Simple Present."],
+[20,1,"Simple Present","I ______ understand what you mean. Could you explain it again?",["am not","don't","doesn't","didn't"],1,"Understand adalah stative verb dan subjeknya I.","Jawaban: don't. Bentuk negatif Simple Present untuk I adalah do not + Verb 1."],
+[21,2,"Simple Present","Every Sunday, we ______ (visit) our grandparents in the village.",["visit","visits","are visiting","visited"],0,"Every Sunday menunjukkan rutinitas; subjek we.","Jawaban: visit. We memakai Verb 1 tanpa -s."],
+[22,2,"Present Continuous","Listen! Someone ______ (knock) on the front door.",["knock","knocks","is knocking","knocked"],2,"Listen! menandakan suara sedang terdengar.","Jawaban: is knocking. Someone dianggap tunggal."],
+[23,2,"Simple Past","Last week, Andi ______ (break) his arm while playing basketball.",["break","breaks","is breaking","broke"],3,"Last week menunjukkan masa lampau.","Jawaban: broke. V2 dari break adalah broke."],
+[24,2,"Simple Present","The museum ______ (not / open) on Mondays.",["don't open","doesn't open","isn't opening","didn't open"],1,"Jadwal rutin dengan subjek tunggal the museum.","Jawaban: doesn't open. Pola negatifnya doesn't + Verb 1."],
+[25,2,"Present Continuous","Right now, my sister ______ (prepare) snacks for our study group.",["prepare","prepares","is preparing","prepared"],2,"Right now menunjukkan kegiatan yang sedang dilakukan.","Jawaban: is preparing. My sister memakai is + verb-ing."],
+[26,2,"Simple Past","Yesterday evening, it ______ (rain) heavily for two hours.",["rain","rains","is raining","rained"],3,"Yesterday evening adalah waktu lampau.","Jawaban: rained. Kejadian yang sudah selesai memakai Simple Past."],
+[27,2,"Simple Present","My teacher always ______ (check) our homework before the lesson.",["check","checks","is checking","checked"],1,"Always menunjukkan kebiasaan; my teacher tunggal.","Jawaban: checks. Subjek tunggal orang ketiga memakai verb + s."],
+[28,2,"Present Continuous","Be careful! The dog ______ (run) toward the road.",["runs","run","is running","ran"],2,"Be careful! menunjukkan sesuatu sedang terjadi sekarang.","Jawaban: is running. Present Continuous memakai is + verb-ing."],
+[29,2,"Simple Past","They ______ (not / come) to school yesterday because they were sick.",["don't come","doesn't come","aren't coming","didn't come"],3,"Yesterday dan kalimat negatif Simple Past.","Jawaban: didn't come. Setelah didn't gunakan Verb 1."],
+[30,2,"Simple Present","The library ______ (close) at 5 p.m. every day.",["close","closes","is closing","closed"],1,"Every day menunjukkan jadwal rutin; the library tunggal.","Jawaban: closes. Jadwal rutin memakai Simple Present."],
+[31,2,"Present Continuous","I can't talk now. I ______ (take) an English test.",["take","takes","am taking","took"],2,"Now menunjukkan aktivitas sedang berlangsung; subjek I.","Jawaban: am taking. I memakai am + verb-ing."],
+[32,2,"Simple Past","My family ______ (eat) dinner at a new restaurant last night.",["eat","eats","are eating","ate"],3,"Last night menunjukkan masa lampau.","Jawaban: ate. V2 dari eat adalah ate."],
+[33,2,"Simple Present","Water ______ (not / freeze) at room temperature.",["doesn't freeze","don't freeze","isn't freezing","didn't freeze"],0,"Fakta umum dengan water sebagai subjek tunggal.","Jawaban: doesn't freeze. Negatif Simple Present memakai doesn't + Verb 1."],
+[34,2,"Present Continuous","The students ______ (discuss) the project at the moment.",["discuss","discusses","are discussing","discussed"],2,"At the moment berarti sedang berlangsung; students jamak.","Jawaban: are discussing. Students memakai are + verb-ing."],
+[35,2,"Simple Past","Sarah ______ (write) a letter to her cousin last weekend.",["write","writes","is writing","wrote"],3,"Last weekend menunjukkan masa lampau.","Jawaban: wrote. V2 dari write adalah wrote."],
+[36,3,"Simple Present","Choose the correct sentence.",["She go to school every day.","She goes to school every day.","She is go to school every day.","She going to school every day."],1,"Subjek she membutuhkan verb + s dalam Simple Present.","Jawaban: She goes to school every day. Subjek tunggal orang ketiga memakai goes."],
+[37,3,"Present Continuous","Choose the correct sentence for an action happening now.",["They play football now.","They plays football now.","They are playing football now.","They played football now."],2,"Pola Present Continuous adalah am/is/are + verb-ing.","Jawaban: They are playing football now."],
+[38,3,"Simple Past","Which sentence is grammatically correct?",["He visit his uncle yesterday.","He visits his uncle yesterday.","He is visiting his uncle yesterday.","He visited his uncle yesterday."],3,"Yesterday membutuhkan bentuk lampau.","Jawaban: He visited his uncle yesterday. Visit menjadi visited."],
+[39,3,"Simple Present","Change into negative: “They like coffee.”",["They doesn't like coffee.","They don't like coffee.","They aren't like coffee.","They didn't likes coffee."],1,"They memakai do not dalam kalimat negatif Simple Present.","Jawaban: They don't like coffee. Pola: subject + don't + Verb 1."],
+[40,3,"Present Continuous","Complete the question: “______ she studying now?”",["Do","Does","Is","Did"],2,"She memakai is dalam Present Continuous.","Jawaban: Is. Pola pertanyaan: Is + subject + verb-ing?"],
+[41,3,"Simple Past","Change into a question: “You watched the movie.”",["Do you watched the movie?","Are you watch the movie?","Did you watched the movie?","Did you watch the movie?"],3,"Pertanyaan Simple Past memakai Did + subject + Verb 1.","Jawaban: Did you watch the movie? Setelah did, gunakan Verb 1."],
+[42,3,"Simple Present","Find the error: “My sister don't drink milk.”",["My sister","don't","drink","milk"],1,"My sister adalah subjek tunggal.","Kesalahan ada pada don't. Seharusnya doesn't: My sister doesn't drink milk."],
+[43,3,"Present Continuous","Find the error: “We is waiting for the bus.”",["We","is","waiting","for the bus"],1,"We adalah subjek jamak dan berpasangan dengan are.","Kesalahan ada pada is. Seharusnya are: We are waiting for the bus."],
+[44,3,"Simple Past","Find the error: “Did he went to the market yesterday?”",["Did","he","went","yesterday"],2,"Setelah did, kata kerja harus berbentuk dasar.","Kesalahan ada pada went. Seharusnya go: Did he go to the market yesterday?"],
+[45,3,"Simple Present","Choose the correct question.",["Do your mother cook every day?","Does your mother cooks every day?","Does your mother cook every day?","Is your mother cook every day?"],2,"Does untuk subjek tunggal, lalu Verb 1 tanpa -s.","Jawaban: Does your mother cook every day?"],
+[46,3,"Present Continuous","Change into negative: “He is reading a book.”",["He not is reading a book.","He doesn't reading a book.","He isn't reading a book.","He didn't reading a book."],2,"Negatif Present Continuous: am/is/are + not + verb-ing.","Jawaban: He isn't reading a book."],
+[47,3,"Simple Past","Complete the sentence: “Last Sunday, we ______ a delicious cake.”",["make","makes","are making","made"],3,"Last Sunday menunjukkan masa lampau.","Jawaban: made. V2 dari make adalah made."],
+[48,3,"Simple Present","Choose the correct form: “The students ______ English twice a week.”",["study","studies","are studying","studied"],0,"Students jamak dan twice a week menunjukkan rutinitas.","Jawaban: study. Subjek jamak memakai Verb 1."],
+[49,3,"Present Continuous","Complete the sentence: “Look! It ______ outside.”",["snow","snows","is snowing","snowed"],2,"Look! menandakan kejadian sedang berlangsung.","Jawaban: is snowing. It memakai is + verb-ing."],
+[50,3,"Simple Past","Choose the correct negative sentence: “I saw him yesterday.”",["I don't saw him yesterday.","I didn't saw him yesterday.","I wasn't see him yesterday.","I didn't see him yesterday."],3,"Negatif Simple Past menggunakan didn't + Verb 1.","Jawaban: I didn't see him yesterday. Setelah didn't gunakan see, bukan saw."]
+];
+let questions=[],answers={};
+const ABC=["A","B","C","D"];
+const $=id=>document.getElementById(id);
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){
+ answers={};
+ questions=shuffle(original).map(row=>{
+  const opts=row[4].map((text,i)=>({text,correct:i===row[5]}));
+  const mixed=shuffle(opts);
+  return {id:row[0],section:row[1],tense:row[2],text:row[3],options:mixed.map(x=>x.text),answer:mixed.findIndex(x=>x.correct),hint:row[6],explanation:row[7]};
+ });
+ $("results").classList.remove("show");
+ render();updateStats();window.scrollTo({top:0,behavior:"smooth"});
+}
+function render(){
+ const section=$("sectionFilter").value,tense=$("tenseFilter").value;
+ const list=questions.filter(q=>(section==="all"||String(q.section)===section)&&(tense==="all"||q.tense===tense));
+ if(!list.length){$("quiz").innerHTML='<div class="empty">Tidak ada soal yang cocok dengan filter ini. Coba pilihan filter lain. 🌼</div>';return;}
+ $("quiz").innerHTML=list.map(q=>{
+  const selected=Object.prototype.hasOwnProperty.call(answers,q.id),picked=answers[q.id];
+  const opts=q.options.map((opt,i)=>{
+   let cls="choice";if(selected&&i===q.answer)cls+=" correct";else if(selected&&i===picked)cls+=" wrong";
+   const mark=selected&&i===q.answer?" ✓":selected&&i===picked?" ✕":"";
+   return `<button class="${cls}" ${selected?"disabled":""} data-q="${q.id}" data-a="${i}"><span class="letter">${ABC[i]}</span><span>${esc(opt)}${mark}</span></button>`;
+  }).join("");
+  const feedback=selected?`<div class="explain show ${picked===q.answer?"good":"bad"}"><b>${picked===q.answer?"🎉 Benar!":"Belum tepat, tetap semangat!"}</b><br>${esc(q.explanation)}</div>`:"";
+  return `<article class="question"><div class="qmeta"><span class="qnumber">Soal ${q.id}</span><span class="pill">Bagian ${q.section}</span><span class="pill pink">${esc(q.tense)}</span></div><p class="qtext">${esc(q.text)}</p><div class="choices two">${opts}</div><div class="actions"><button class="btn-soft" data-hint="${q.id}">💡 Petunjuk</button></div><div class="hint" id="hint-${q.id}">${esc(q.hint)}</div><div class="explainSlot">${feedback}</div></article>`;
+ }).join("");
+ $("quiz").querySelectorAll("[data-q]").forEach(btn=>btn.addEventListener("click",()=>answer(Number(btn.dataset.q),Number(btn.dataset.a))));
+ $("quiz").querySelectorAll("[data-hint]").forEach(btn=>btn.addEventListener("click",()=> $("hint-"+btn.dataset.hint).classList.toggle("show")));
+}
+function answer(id,index){if(Object.prototype.hasOwnProperty.call(answers,id))return;answers[id]=index;render();updateStats();}
+function updateStats(){
+ const total=questions.length,done=Object.keys(answers).length;
+ const right=Object.entries(answers).filter(([id,a])=>a===questions.find(q=>q.id===Number(id)).answer).length;
+ $("answered").textContent=`${done}/${total}`;$("correctCount").textContent=right;$("score").textContent=Math.round(right/total*100);$("progress").style.width=`${done/total*100}%`;
+ if(done===total){
+  const score=Math.round(right/total*100);
+  let emoji=score>=85?"🏆":score>=70?"🌟":score>=50?"💪":"🌱";
+  let message=score>=85?"Luar biasa! Grammar kamu makin solid.":score>=70?"Bagus! Sedikit lagi menuju penguasaan yang mantap.":score>=50?"Usaha bagus. Cek pembahasan dan coba lagi.":"Tidak apa-apa, proses belajar memang bertahap. Coba ulangi!";
+  $("results").innerHTML=`<div class="emoji">${emoji}</div><h2>Kuis selesai!</h2><div class="final-score">${score}/100</div><p class="result-detail">${right} benar · ${total-right} salah · ${total} soal dikerjakan</p><p>${message}</p><button class="btn-main" id="again">Main lagi dengan soal & opsi acak ↻</button>`;
+  $("results").classList.add("show");$("again").addEventListener("click",startQuiz);
+ }else{$("results").classList.remove("show");}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("sectionFilter").addEventListener("change",render);$("tenseFilter").addEventListener("change",render);$("resetBtn").addEventListener("click",startQuiz);
+startQuiz();
+</script>
+</body>
+</html>
